@@ -1,13 +1,12 @@
-import { formatMonthDay } from '../utils/date';
+import { formatMonthDay, formatWeekday } from '../utils/date';
 
 interface DateStripProps {
   dates: string[];
-  dayLabels: Map<string, string>;
   selectedDate: string | null;
   onSelect: (date: string) => void;
 }
 
-export function DateStrip({ dates, dayLabels, selectedDate, onSelect }: DateStripProps) {
+export function DateStrip({ dates, selectedDate, onSelect }: DateStripProps) {
   return (
     <div className="date-strip">
       {dates.map((date) => {
@@ -15,7 +14,7 @@ export function DateStrip({ dates, dayLabels, selectedDate, onSelect }: DateStri
         const isActive = date === selectedDate;
         return (
           <div key={date} className="date-strip__item">
-            <span className="date-strip__weekday">{dayLabels.get(date)}</span>
+            <span className="date-strip__weekday">{formatWeekday(date)}</span>
             <button
               type="button"
               className={`date-strip__button${isActive ? ' date-strip__button--active' : ''}`}

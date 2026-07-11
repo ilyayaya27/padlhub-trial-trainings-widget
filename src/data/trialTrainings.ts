@@ -1,7 +1,6 @@
 export interface TrialTraining {
   id: string;
   date: string; // ISO date, e.g. "2026-07-11"
-  dayLabel: string; // "СБ", "ВС", ...
   time: string; // "15:00"
   durationMin: number;
   coachName: string;
@@ -16,7 +15,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't1',
     date: '2026-07-11',
-    dayLabel: 'СБ',
     time: '15:00',
     durationMin: 60,
     coachName: 'Подофедова Таисия',
@@ -29,7 +27,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't2',
     date: '2026-07-11',
-    dayLabel: 'СБ',
     time: '16:00',
     durationMin: 60,
     coachName: 'Какулия Лука',
@@ -42,7 +39,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't3',
     date: '2026-07-12',
-    dayLabel: 'ВС',
     time: '13:00',
     durationMin: 60,
     coachName: 'Антон Колядин',
@@ -55,7 +51,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't4',
     date: '2026-07-12',
-    dayLabel: 'ВС',
     time: '17:00',
     durationMin: 90,
     coachName: 'Самохвалов Сергей',
@@ -68,7 +63,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't5',
     date: '2026-07-13',
-    dayLabel: 'ПН',
     time: '19:00',
     durationMin: 60,
     coachName: 'Никитченко Артем',
@@ -81,7 +75,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't6',
     date: '2026-07-13',
-    dayLabel: 'ПН',
     time: '20:00',
     durationMin: 60,
     coachName: 'Казакова Надежда',
@@ -94,7 +87,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't7',
     date: '2026-07-14',
-    dayLabel: 'ВТ',
     time: '18:00',
     durationMin: 60,
     coachName: 'Рембо Олег',
@@ -107,7 +99,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't8',
     date: '2026-07-14',
-    dayLabel: 'ВТ',
     time: '15:00',
     durationMin: 60,
     coachName: 'Твердохлеб Кирилл',
@@ -120,7 +111,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't9',
     date: '2026-07-15',
-    dayLabel: 'СР',
     time: '16:00',
     durationMin: 60,
     coachName: 'Белокопытов Иван',
@@ -133,7 +123,6 @@ export const trialTrainings: TrialTraining[] = [
   {
     id: 't10',
     date: '2026-07-15',
-    dayLabel: 'СР',
     time: '19:00',
     durationMin: 60,
     coachName: 'Николаев Степан',

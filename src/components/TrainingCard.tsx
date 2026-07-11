@@ -1,5 +1,5 @@
 import type { TrialTraining } from '../data/trialTrainings';
-import { MONTHS } from '../utils/date';
+import { formatMonthDay, formatWeekday } from '../utils/date';
 
 function formatEndTime(time: string, durationMin: number) {
   const [h, m] = time.split(':').map(Number);
@@ -12,7 +12,7 @@ interface TrainingCardProps {
 }
 
 export function TrainingCard({ training }: TrainingCardProps) {
-  const [, month, day] = training.date.split('-').map(Number);
+  const { month, day } = formatMonthDay(training.date);
   const endTime = formatEndTime(training.time, training.durationMin);
   const spotsLeft = training.maxParticipants - training.currentParticipants;
 
@@ -36,7 +36,7 @@ export function TrainingCard({ training }: TrainingCardProps) {
         <span className="training-card__type-badge">Первая пробная тренировка</span>
         <span className="training-card__date-badge">
           <span>{day}</span>
-          <span>{MONTHS[month - 1]}</span>
+          <span>{month}</span>
         </span>
       </div>
 
@@ -44,7 +44,7 @@ export function TrainingCard({ training }: TrainingCardProps) {
 
       <div className="training-card__meta">
         <span>
-          {training.dayLabel}, {training.time}-{endTime}
+          {formatWeekday(training.date)}, {training.time}-{endTime}
         </span>
         <span>{training.location}</span>
         {training.level && <span>{training.level}</span>}
@@ -54,16 +54,14 @@ export function TrainingCard({ training }: TrainingCardProps) {
         <span>
           {training.currentParticipants}/{training.maxParticipants} участников
         </span>
-        <span>
-          {spotsLeft > 0 ? `осталось: ${spotsLeft} мест` : 'осталось: 0 мест'}
-        </span>
+        <span>осталось: {spotsLeft} мест</span>
       </div>
 
       <div className="training-card__waitlist">
         <span>Лист ожидания: {training.waitlistCount}</span>
         <button
           type="button"
-          aria-label={`Открыть тренировку: ${training.coachName}, ${training.dayLabel} ${training.time}`}
+          aria-label={`Открыть тренировку: ${training.coachName}, ${formatWeekday(training.date)} ${training.time}`}
         >
           Открыть
         </button>

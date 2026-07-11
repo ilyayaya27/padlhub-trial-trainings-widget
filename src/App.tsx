@@ -5,8 +5,6 @@ import { StationFilter } from './components/StationFilter';
 import { TrainingList } from './components/TrainingList';
 import './App.css';
 
-const dayLabels = new Map(trialTrainings.map((t) => [t.date, t.dayLabel]));
-
 function App() {
   const [selectedDate, setSelectedDate] = useState<string | null>(dates[0] ?? null);
   const [selectedStation, setSelectedStation] = useState<string | null>(null);
@@ -29,7 +27,6 @@ function App() {
 
       <DateStrip
         dates={dates}
-        dayLabels={dayLabels}
         selectedDate={selectedDate}
         onSelect={setSelectedDate}
       />
