@@ -90,6 +90,11 @@
   border: 1px solid var(--border);
   background: var(--card-bg);
   color: var(--text);
+  transition: background 0.15s;
+}
+
+.station-filter__refresh:hover {
+  background: var(--danger-bg);
 }
 
 /* Training list & card */
