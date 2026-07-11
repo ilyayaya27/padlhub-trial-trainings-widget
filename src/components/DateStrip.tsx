@@ -1,7 +1,4 @@
-const MONTHS = [
-  'ЯНВ', 'ФЕВ', 'МАР', 'АПР', 'МАЙ', 'ИЮН',
-  'ИЮЛ', 'АВГ', 'СЕН', 'ОКТ', 'НОЯ', 'ДЕК',
-];
+import { formatMonthDay } from '../utils/date';
 
 interface DateStripProps {
   dates: string[];
@@ -10,16 +7,11 @@ interface DateStripProps {
   onSelect: (date: string) => void;
 }
 
-function formatDay(date: string) {
-  const [, month, day] = date.split('-').map(Number);
-  return { month: MONTHS[month - 1], day };
-}
-
 export function DateStrip({ dates, dayLabels, selectedDate, onSelect }: DateStripProps) {
   return (
     <div className="date-strip">
       {dates.map((date) => {
-        const { month, day } = formatDay(date);
+        const { month, day } = formatMonthDay(date);
         const isActive = date === selectedDate;
         return (
           <div key={date} className="date-strip__item">

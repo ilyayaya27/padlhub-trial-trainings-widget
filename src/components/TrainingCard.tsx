@@ -1,9 +1,5 @@
 import type { TrialTraining } from '../data/trialTrainings';
-
-const MONTHS = [
-  'ЯНВ', 'ФЕВ', 'МАР', 'АПР', 'МАЙ', 'ИЮН',
-  'ИЮЛ', 'АВГ', 'СЕН', 'ОКТ', 'НОЯ', 'ДЕК',
-];
+import { MONTHS } from '../utils/date';
 
 function formatEndTime(time: string, durationMin: number) {
   const [h, m] = time.split(':').map(Number);
@@ -27,7 +23,13 @@ export function TrainingCard({ training }: TrainingCardProps) {
           <div className="training-card__coach">{training.coachName}</div>
           <div className="training-card__location">{training.location}</div>
         </div>
-        <div className="training-card__more">...</div>
+        <button
+          type="button"
+          className="training-card__more"
+          aria-label={`Дополнительные действия: ${training.coachName}, ${training.time}`}
+        >
+          ...
+        </button>
       </div>
 
       <div className="training-card__badges">
@@ -59,7 +61,12 @@ export function TrainingCard({ training }: TrainingCardProps) {
 
       <div className="training-card__waitlist">
         <span>Лист ожидания: {training.waitlistCount}</span>
-        <button type="button">Открыть</button>
+        <button
+          type="button"
+          aria-label={`Открыть тренировку: ${training.coachName}, ${training.dayLabel} ${training.time}`}
+        >
+          Открыть
+        </button>
       </div>
     </article>
   );
